@@ -17,4 +17,9 @@ typedef struct intial_infromation
 void ft_putstr(const char *s);
 int	ft_atoi(const char *nptr);
 
+// parsing headerfiles
+int parse_args(int ac, char **av,intial_infromation **stack_a);
+int validate_args(char **argv);
+void fill_stack_a(intial_infromation *stack,char **av,int ac);
+
 #endif  

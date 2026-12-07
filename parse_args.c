@@ -1,4 +1,4 @@
-#include "../../push_swap.h"
+#include "push_swap.h"
 
 int parse_args(int ac, char **av,intial_infromation **stack_a)
 {

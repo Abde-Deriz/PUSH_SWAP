@@ -1,4 +1,4 @@
-
+#include "push_swap.h"
 
 static void	white_sign_escape(const char *nptr, int *i, int *sign)
 {
