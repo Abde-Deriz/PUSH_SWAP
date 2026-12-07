@@ -2,20 +2,10 @@
 
 int parse_args(int ac, char **av,intial_infromation **stack_a)
 {
-    
-    int valid;
-    
 
-    valid = validate_args(av);
+    int argsCount;
+    *stack_a = malloc(sizeof(intial_infromation));
+    argsCount = fill_stack_a(*stack_a,av,ac);
+    return (argsCount);
 
-    if(valid)
-    {
-        *stack_a = malloc(sizeof(intial_infromation));
-        fill_stack_a(stack_a,av,ac);
-    }
-    else
-    {
-        return (1);  
-    }
-    return (0);
 }
