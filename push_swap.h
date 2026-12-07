@@ -15,7 +15,7 @@ typedef struct intial_infromation
 }intial_infromation;
 
 
-//this me
+//
 
 void ft_putstr(const char *s);
 int	ft_atoi(const char *nptr);
