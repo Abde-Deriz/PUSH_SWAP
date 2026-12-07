@@ -3,17 +3,17 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct s_list
-{
-	int value;
-	struct s_list *next;
-	struct s_list *prev;
-}t_list;
+// typedef struct s_list
+// {
+// 	int value;
+// 	struct s_list *next;
+// 	struct s_list *prev;
+// }t_list;
 
-t_list *create_node(int val);
-t_list *append(int *arr , int size);
-void lstclear(t_list **list);
-void	lstdelone(t_list *lst);
+// t_list *create_node(int val);
+// t_list *append(int *arr , int size);
+// void lstclear(t_list **list);
+// void	lstdelone(t_list *lst);
 
 t_list *create_node(int value)
 {
@@ -27,7 +27,7 @@ t_list *create_node(int value)
     node->prev = NULL;
     return (node);
 }
-t_list *append(int *arr, int size)
+t_list *append_value(int *arr, int size)
 {
 	t_list *head;
     t_list *current;
@@ -86,21 +86,21 @@ void print_list(t_list *list)
 {
 	while (list)
 	{
-		printf("%d- ", list->value);
+		printf("%d ", list->value);
 		list = list->next;
 	}
 }
 
-int main()
-{
-	int arr[] =  {10,20,30,40,50,60,70,80,90};
-	int size = (sizeof(arr) / sizeof(arr[0]));
-	printf("%d\n" , size);
-	t_list *list = append(arr , size);
-	print_list(list);
-	lstclear(&list);
-	print_list(list);
-}
+// int main()
+// {
+// 	int arr[] =  {10,20,30,40,50,60,70,80,90};
+// 	int size = (sizeof(arr) / sizeof(arr[0]));
+// 	printf("%d\n" , size);
+// 	t_list *list = append(arr , size);
+// 	print_list(list);
+// 	lstclear(&list);
+// 	print_list(list);
+// }
 
 /*
 git stash push -u -m "my deriz work"
@@ -131,6 +131,25 @@ git config --global --unset alias.cpy
 git config --global alias.cpy '!f() { git stash push -u -m "deriz-backup" && git fetch origin Pisto && git checkout origin/Pisto -- $(git diff --name-only --diff-filter=AM HEAD..origin/Pisto) && git restore --staged . && git stash pop; }; f'
 git config --global alias.cpy '!f() { git stash push -u -m "deriz-backup" && git fetch origin Pisto && files=$(git diff --name-only --diff-filter=AM HEAD..origin/Pisto) && if [ -n "$files" ]; then git checkout origin/Pisto -- $files && git restore --staged .; else echo "Already up to date with Pisto."; fi && git stash pop; }; f'
 
+
+// this for fetch only needed files
+git config --global alias.cpy '!f() {
+  git stash push -u -m "deriz-backup" || return 1
+  git fetch origin Pisto || { git stash pop; return 1; }
+  if [ "$#" -gt 0 ]; then
+    files="$*"
+  else
+    files=$(git diff --name-only --diff-filter=AM HEAD..origin/Pisto)
+  fi
+  if [ -n "$files" ]; then
+    git checkout origin/Pisto -- $files || { git stash pop; return 1; }
+    git restore --staged -- $files
+  else
+    echo "No files to copy from origin/Pisto."
+  fi
+  git stash pop
+}; f'
+
 */
 /*
 
@@ -138,4 +157,9 @@ git pull
 git fetch origin
 git merge origin/Pisto
 git push origin Deriz
+
+
+
+(shuf -i 0-10 -n 20 | paste -sd ' ' -)
+
 */
