@@ -82,12 +82,12 @@ int check_duplicate(int *arr, int size)
         while (j < size)
         {
             if (arr[i] == arr[j])
-                return (0);
+                return (FALSE);
             j++;
         }
         i++;
     }
-    return (1);
+    return (TRUE);
 }
 
 // --bench, --bench
