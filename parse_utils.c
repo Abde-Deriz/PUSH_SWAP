@@ -23,6 +23,8 @@ static int arguments_count(char **av,int ac)
                     args_count++;
                 j++;
             }
+            while (av[i][j] && !((av[i][j] >= 9 && av[i][j] <= 13) || av[i][j] == 32))
+                j++;
         }
         i++;
     }
@@ -63,6 +65,9 @@ static void fill_arguments(int *arguments, char **av,int ac)
                 }
                 j++;
             }
+            while (av[i][j] && !((av[i][j] >= 9 && av[i][j] <= 13) || av[i][j] == 32))
+                j++;
+            
         }
         i++;
     }

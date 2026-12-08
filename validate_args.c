@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-// 
+
 static int search_for_instructions(char *string,char *instruction,int *index)
 {
     int i;
@@ -20,7 +20,7 @@ static int search_for_instructions(char *string,char *instruction,int *index)
     return (TRUE);
 }
 
-static int is_istruction(char *string,int *index)
+static int is_istruction(char *string, int *index)
 {
     int i = FALSE;
     if (search_for_instructions(string,"--bench",index) == TRUE
@@ -32,26 +32,6 @@ static int is_istruction(char *string,int *index)
         i = TRUE;
     }
     return (i);
-}
-
-int check_duplicate(int *arr, int size)
-{
-    int i;
-    int j;
-
-    i = 0;
-    while (i < size)
-    {
-        j = i + 1;
-        while (j < size)
-        {
-            if (arr[i] == arr[j])
-                return (1);
-            j++;
-        }
-        i++;
-    }
-    return (0);
 }
 
 int validate_args(char **av,int ac)
@@ -90,11 +70,26 @@ int validate_args(char **av,int ac)
 }
 
 
-// int check_duplicate(intial_infromation *stack_a)
-// {
-// // check args is duplicate
+int check_duplicate(int *arr, int size)
+{
+    int i;
+    int j;
 
-// }
+    i = 0;
+    while (i < size)
+    {
+        j = i + 1;
+        while (j < size)
+        {
+            if (arr[i] == arr[j])
+                return (0);
+            j++;
+        }
+        i++;
+    }
+    return (1);
+}
+
 // --bench, --bench
 // "    12324ab" "     132   24 434"
 

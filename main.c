@@ -1,16 +1,7 @@
 #include "push_swap.h"
 #include <stdio.h>
 
-/*
-15 2 -1
-2 15 -1
-2 -1 15
--1 2 15
-sa
-pa
-ra
 
-*/
 int main(int ac,char **av)
 {
     intial_infromation *stack_a;
@@ -29,7 +20,6 @@ int main(int ac,char **av)
         	ft_putstr("Error");
 			return (1);
 		}
-
         for(int i = 0;i < argsCount;i++)
         {
 			printf("%d\n",stack_a->stack_a[i]);
