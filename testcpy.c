@@ -10,11 +10,9 @@
 #define MIN_VAL  -5000
 #define MAX_VAL   5000
 
-
 #define RANGE 20001
 
-
-int has_no_duplicates(int *arr, int size)
+int check_duplicate(int *arr, int size)
 {
     int i;
     int j;
@@ -26,14 +24,13 @@ int has_no_duplicates(int *arr, int size)
         while (j < size)
         {
             if (arr[i] == arr[j])
-                return (0);
+                return (FALSE);
             j++;
         }
         i++;
     }
-    return (1);
+    return (TRUE);
 }
-
 
 int has_no_duplicates_TUL(int *arr, int size)
 {

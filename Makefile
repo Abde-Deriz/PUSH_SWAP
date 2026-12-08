@@ -36,7 +36,13 @@ clean:
 	rm -f $(TARGET) $(TARGET)_prof gmon.out callgrind.out*
 
 
+FOLDER	= l3azla/
+FILES	= parse_args.c validate_args.c \
+		  parse_utils.c ft_utils.c ft_utils_c.c append_list.c
+
+SRCS	= $(addprefix $(FOLDER),$(FILES))
+
 allz :
-	cc main.c parse_args.c append_list.c validate_args.c parse_utils.c ft_utils.c
+	cc -Wall -Wextra -Werror main.c  $(SRCS)
 run :
 	./a.out

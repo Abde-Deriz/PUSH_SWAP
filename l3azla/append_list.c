@@ -6,56 +6,54 @@
 /*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:28:12 by askantar          #+#    #+#             */
-/*   Updated: 2026/12/08 20:28:24 by askantar         ###   ########.fr       */
+/*   Updated: 2026/12/08 21:35:33 by askantar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
-t_list *create_node(int value)
+t_list	*create_node(int value)
 {
-    t_list *node;
+	t_list	*node;
 
-    node = malloc(sizeof(t_list));
-    if (!node)
-        return (NULL);
-    node->value = value;
-    node->next = NULL;
-    node->prev = NULL;
-    return (node);
+	node = malloc(sizeof(t_list));
+	if (!node)
+		return (NULL);
+	node->value = value;
+	node->next = NULL;
+	node->prev = NULL;
+	return (node);
 }
 
-t_list *append_value(int *arr, int size)
+t_list	*append_value(int *arr, int size)
 {
-	t_list *head;
-    t_list *current;
-    t_list *node;
-    int i;
+	t_list	*head;
+	t_list	*current;
+	t_list	*node;
+	int		i;
 
-    head = NULL;
-    current = NULL;
-    i = 0;
+	head = NULL;
+	current = NULL;
+	i = 0;
 	while (i < size)
 	{
 		node = create_node(arr[i]);
 		if (!node)
 			return (NULL);
-		if (!head)
+		if (current)
 		{
-			head = node;
-			current = node;
-		}
-		else{
 			current->next = node;
 			node->prev = current;
-			current = node;
 		}
+		else
+			head = node;
+		current = node;
 		i++;
 	}
 	return (head);
 }
 
-void lstclear(t_list **list) // is this good for clear a list doubly ?
+void	lstclear(t_list **list) // is this good for clear a list doubly ?
 {
 	t_list	*current;
 	t_list	*next;
@@ -80,7 +78,7 @@ void	lstdelone(t_list *list)
 	free(list);
 }
 
-void print_list(t_list *list)
+void	print_list(t_list *list)
 {
 	while (list)
 	{
@@ -99,4 +97,3 @@ void print_list(t_list *list)
 // 	lstclear(&list);
 // 	print_list(list);
 // }
-

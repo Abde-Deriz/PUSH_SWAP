@@ -6,7 +6,7 @@
 /*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 18:07:02 by askantar          #+#    #+#             */
-/*   Updated: 2026/12/08 20:27:46 by askantar         ###   ########.fr       */
+/*   Updated: 2026/12/08 21:27:51 by askantar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 int	check_duplicate(int *arr, int size)
 {
-	int i;
-	int j;
+	int	i;
+	int	j;
 
 	i = 0;
 	while (i < size)
@@ -105,7 +105,7 @@ static int	is_instruction(char *string, int *index, t_init_info *info)
 	return (TRUE);
 }
 
-int	validate_argsss(char **av, int ac, t_init_info **info)
+int	validate_args(char **av, int ac, t_init_info **info)
 {
 	int	i;
 	int	j;
@@ -135,31 +135,33 @@ int	validate_argsss(char **av, int ac, t_init_info **info)
 	return (TRUE);
 }
 
-int	validate_args(char **av, int ac, t_init_info **info)
-{
-	int	i[2];
+// int	validate_args(char **av, int ac, t_init_info **info)
+// {
+// 	int	i[2];
 
-	i[0] = 1;
-	while (i[0] < ac)
-	{
-		i[1] = 0;
-		while (av[i[0]][i[1]])
-		{
-			if ((av[i[0]][i[1]]) && (is_digit(av[i[0]][i[1]]) || av[i[0]][i[1]] == 32))
-				i[1]++;
-			else if (is_digit(av[i[0]][i[1]]) || (is_operator(av[i[0]][i[1]])
-					&& (i[1] == 0 || is_whitespace(av[i[0]][i[1] - 1]))
-						&& is_digit(av[i[0]][i[1] + 1])))
-				i[1]++;
-			else if (av[i[0]][i[1]] == '-' && av[i[0]][i[1] + 1] == '-')
-			{
-				if (is_instruction(av[i[0]], &i[1], *info) == FALSE)
-					return (FALSE);
-			}
-			else if (!is_digit(av[i[0]][i[1]]) && !(is_whitespace(av[i[0]][i[1]])))
-				return (FALSE);
-		}
-		i[0]++;
-	}
-	return (TRUE);
-}
+// 	i[0] = 1;
+// 	while (i[0] < ac)
+// 	{
+// 		i[1] = 0;
+// 		while (av[i[0]][i[1]])
+// 		{
+// 			if ((av[i[0]][i[1]]) && (is_digit(av[i[0]][i[1]]) 
+//				|| av[i[0]][i[1]] == 32))
+// 				i[1]++;
+// 			else if (is_digit(av[i[0]][i[1]]) || (is_operator(av[i[0]][i[1]])
+// 					&& (i[1] == 0 || is_whitespace(av[i[0]][i[1] - 1]))
+// 						&& is_digit(av[i[0]][i[1] + 1])))
+// 				i[1]++;
+// 			else if (av[i[0]][i[1]] == '-' && av[i[0]][i[1] + 1] == '-')
+// 			{
+// 				if (is_instruction(av[i[0]], &i[1], *info) == FALSE)
+// 					return (FALSE);
+// 			}
+// 			else if (!is_digit(av[i[0]][i[1]])
+//				&& !(is_whitespace(av[i[0]][i[1]])))
+// 				return (FALSE);
+// 		}
+// 		i[0]++;
+// 	}
+// 	return (TRUE);
+// }

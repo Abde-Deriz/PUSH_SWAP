@@ -1,10 +1,16 @@
 #include "push_swap.h"
 
+// static int validate_instruction()
+// {
 
+// }
 static int search_for_instructions(char *string,char *instruction,int *index)
 {
+	static	int c_flags = 0;
+	static int c_bench = 0;
     int i;
     int tmp;
+
     i = 0;
     tmp = *index;
     while (instruction[i])
@@ -19,29 +25,51 @@ static int search_for_instructions(char *string,char *instruction,int *index)
     if (string[tmp] && !((string[tmp] >= 9 && string[tmp] <= 13)
             || string[tmp] == ' '))
         return (FALSE);
-    *index = tmp;
+    if (ft_strcmp(instruction, "--bench") == 0 && c_bench == 0)
+    {
+		c_bench = 1;
+        *index = tmp;
+        return (TRUE);
+    }
+    if (ft_strcmp(instruction, "--simple") == 0
+        || ft_strcmp(instruction, "--medium") == 0
+        || ft_strcmp(instruction, "--complex") == 0
+        || ft_strcmp(instruction, "--adaptive") == 0)
+    {
+        if (c_flags)
+            return (FALSE);
+        c_flags = 1;
+       *index = tmp;
+        return (TRUE);
+    }
+    return (FALSE);
+}
+
+static int is_instruction(char *string, int *index,
+    t_init_info *info)
+{
+    if (search_for_instructions(string, "--bench", index) == TRUE)
+        return (TRUE);
+    if (search_for_instructions(string, "--simple", index) == TRUE)
+        info->strategy = SIMPLE;
+    else if (search_for_instructions(string, "--medium", index) == TRUE)
+        info->strategy = MEDIUM;
+    else if (search_for_instructions(string, "--complex", index) == TRUE)
+        info->strategy = COMPLEX;
+    else if (search_for_instructions(string, "--adaptive", index) == TRUE)
+        info->strategy = ADAPTIVE;
+    else
+        return (FALSE);
     return (TRUE);
 }
 
-static int is_istruction(char *string, int *index)
-{
-    int i = FALSE;
-    if (search_for_instructions(string,"--bench",index) == TRUE
-        || search_for_instructions(string,"--simple",index) == TRUE
-        || search_for_instructions(string,"--medium",index) == TRUE
-        || search_for_instructions(string,"--complex",index) == TRUE
-        || search_for_instructions(string,"--adaptive",index) == TRUE)
-    {
-        i = TRUE;
-    }
-    return (i);
-}
-
-int validate_args(char **av,int ac)
+int validate_args(char **av,int ac, t_init_info **info)
 {
    int i;
    int j;
    int isInstruction;
+
+    *info = malloc(sizeof(t_init_info));
 
    i = 1;
    while (i < ac)
@@ -59,7 +87,7 @@ int validate_args(char **av,int ac)
                     {j++;}
             else if(av[i][j] == '-' && av[i][j + 1] == '-')
             {
-                isInstruction = is_istruction(av[i],&j);
+                isInstruction = is_instruction(av[i],&j, *info);
                 if(isInstruction  == FALSE)
                     return (FALSE);
             }
@@ -75,25 +103,7 @@ int validate_args(char **av,int ac)
     return (TRUE);
 }
 
-int check_duplicate(int *arr, int size)
-{
-    int i;
-    int j;
 
-    i = 0;
-    while (i < size)
-    {
-        j = i + 1;
-        while (j < size)
-        {
-            if (arr[i] == arr[j])
-                return (FALSE);
-            j++;
-        }
-        i++;
-    }
-    return (TRUE);
-}
 
 // --bench, --bench
 // "    12324ab" "     132   24 434"
