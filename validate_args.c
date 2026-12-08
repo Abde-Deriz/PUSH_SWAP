@@ -16,6 +16,9 @@ static int search_for_instructions(char *string,char *instruction,int *index)
         i++;
         tmp++;
     }
+    if (string[tmp] && !((string[tmp] >= 9 && string[tmp] <= 13)
+            || string[tmp] == ' '))
+        return (FALSE);
     *index = tmp;
     return (TRUE);
 }
@@ -48,8 +51,12 @@ int validate_args(char **av,int ac)
         {
             if ((av[i][j]) &&((av[i][j] >= 9 && av[i][j] <= 13) || av[i][j] == 32))
                 j++;
-            else if((av[i][j] >= '0' && av[i][j] <= '9') || (av[i][j] == '-' && (av[i][j + 1] >= '0' && av[i][j + 1] <= '9')))
-                j++;
+            else if ((av[i][j] >= '0' && av[i][j] <= '9')
+                || ((av[i][j] == '-' || av[i][j] == '+')
+                && (j == 0 || (av[i][j - 1] >= 9 && av[i][j - 1] <= 13)
+                || av[i][j - 1] == ' ')
+                && av[i][j + 1] >= '0' && av[i][j + 1] <= '9'))
+                    {j++;}
             else if(av[i][j] == '-' && av[i][j + 1] == '-')
             {
                 isInstruction = is_istruction(av[i],&j);
@@ -57,8 +64,7 @@ int validate_args(char **av,int ac)
                     return (FALSE);
             }
             else if(!(av[i][j] >= '0' && av[i][j] <= '9')
-                && !((av[i][j] >= 9 && av[i][j] <= 13) || (av[i][j] == ' '))
-                && !(av[i][j] == '-' && av[i][j + 1] >= '0' && av[i][j + 1] <= '9'))
+                && !((av[i][j] >= 9 && av[i][j] <= 13) || (av[i][j] == ' ')))
                      {
                          return (FALSE);
                      }
@@ -68,7 +74,6 @@ int validate_args(char **av,int ac)
    }
     return (TRUE);
 }
-
 
 int check_duplicate(int *arr, int size)
 {
