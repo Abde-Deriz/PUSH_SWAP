@@ -6,7 +6,7 @@
 /*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 18:07:02 by askantar          #+#    #+#             */
-/*   Updated: 2026/12/09 12:20:14 by askantar         ###   ########.fr       */
+/*   Updated: 2026/12/09 13:00:52 by askantar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,6 @@ int	check_duplicate(int *arr, int size)
 	return (TRUE);
 }
 
-
 static int	search_for_instructions(char *string, char *instruction, int *index)
 {
 	int	i;
@@ -56,7 +55,7 @@ static int	search_for_instructions(char *string, char *instruction, int *index)
 static int	set_strategy(t_init_info *info, int strategy)
 {
 	if (info->strategy != NONE)
-		return (FALSE);        // second algo flag -> error
+		return (FALSE);// second algo flag -> error
 	info->strategy = strategy;
 	return (TRUE);
 }
@@ -66,7 +65,7 @@ static int	is_instruction(char *s, int *index, t_init_info *info)
 	if (search_for_instructions(s, "--bench", index) == TRUE)
 	{
 		if (info->bench == TRUE)
-			return (FALSE);    // duplicate --bench -> error
+			return (FALSE);// duplicate --bench -> error
 		info->bench = TRUE;
 		return (TRUE);
 	}
@@ -82,6 +81,7 @@ static int	is_instruction(char *s, int *index, t_init_info *info)
 }
 
 // i remove is_digit(av[i][j]) ||  from else if (is_operator..)
+// with solve first if to add check whitespace not only space
 int	validate_args(char **av, int ac, t_init_info **info)
 {
 	int	i;
@@ -93,10 +93,10 @@ int	validate_args(char **av, int ac, t_init_info **info)
 		j = 0;
 		while (av[i][j])
 		{
-			if ((av[i][j]) && (is_digit(av[i][j]) || av[i][j] == 32))
+			if ((av[i][j]) && (is_digit(av[i][j]) || is_whitespace(av[i][j])))
 				j++;
 			else if ((is_operator(av[i][j])
-					&& (j == 0 || is_whitespace(av[i][j - 1]))
+				&& (j == 0 || is_whitespace(av[i][j - 1]))
 						&& is_digit(av[i][j + 1])))
 				j++;
 			else if (av[i][j] == '-' && av[i][j + 1] == '-')
