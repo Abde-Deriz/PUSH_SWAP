@@ -6,7 +6,7 @@
 /*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:16:48 by askantar          #+#    #+#             */
-/*   Updated: 2026/12/08 20:27:29 by askantar         ###   ########.fr       */
+/*   Updated: 2026/12/09 14:54:59 by askantar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ int	is_whitespace(int c)
 
 int	is_operator(int c)
 {
-	return (c == '-' || c == '+');
+	return (c == '-');
 }
 
 int	ft_strcmp(char *s1, char *s2)

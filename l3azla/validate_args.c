@@ -6,7 +6,7 @@
 /*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 18:07:02 by askantar          #+#    #+#             */
-/*   Updated: 2026/12/09 13:00:52 by askantar         ###   ########.fr       */
+/*   Updated: 2026/12/09 14:54:52 by askantar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,9 +93,9 @@ int	validate_args(char **av, int ac, t_init_info **info)
 		j = 0;
 		while (av[i][j])
 		{
-			if ((av[i][j]) && (is_digit(av[i][j]) || is_whitespace(av[i][j])))
+			if ((av[i][j]) && (is_whitespace(av[i][j])))
 				j++;
-			else if ((is_operator(av[i][j])
+			else if (is_digit(av[i][j]) || (is_operator(av[i][j])
 				&& (j == 0 || is_whitespace(av[i][j - 1]))
 						&& is_digit(av[i][j + 1])))
 				j++;
