@@ -15,11 +15,15 @@ check flags duplicate [DONE]
 return flag to struct enum flag [DONE]
 norminette / put parses into folder []
 
-contunie norminette , and parsings folder names...
-check main incress it to parse_args
+contunie norminette , and parsings folder names...[DONE]
+check main incress it to parse_args [DONE]
 //
-success norm all  , add into folder
+success norm all  , add into folder [DONE]
 all success
+// 12/09
+resolve duplicate flags and normed [DONE]
+check when pass +12(error) / 11 +12 is skip it > print 11 []
+
 
 
 

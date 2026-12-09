@@ -3,4 +3,5 @@ own_push_swap.h
 testcpy.c
 *.txt
 tmps\
+summarize.md
 

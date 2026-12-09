@@ -10,6 +10,7 @@
 
 typedef enum e_stratery
 {
+	NONE, 
     SIMPLE,
     MEDIUM,
     COMPLEX,

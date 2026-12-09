@@ -6,7 +6,7 @@
 /*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 18:07:02 by askantar          #+#    #+#             */
-/*   Updated: 2026/12/08 21:27:51 by askantar         ###   ########.fr       */
+/*   Updated: 2026/12/09 12:20:14 by askantar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,32 +32,6 @@ int	check_duplicate(int *arr, int size)
 	return (TRUE);
 }
 
-static int	validate_instruction(char *instruction, char *type)
-{
-	static int	c_flags;
-	static int	c_bench;
-
-	c_flags = 0;
-	c_bench = 0;
-	if (ft_strcmp(type, "--bench") && c_bench == 0)
-	{
-		c_bench = 1;
-		return (TRUE);
-	}
-	else
-	{
-		if (ft_strcmp(instruction, "--simple") == 0
-			|| ft_strcmp(instruction, "--medium") == 0
-			|| ft_strcmp(instruction, "--complex") == 0
-			|| ft_strcmp(instruction, "--adaptive") == 0)
-		{
-			if (c_flags)
-				return (TRUE);
-			c_flags = 1;
-		}
-	}
-	return (FALSE);
-}
 
 static int	search_for_instructions(char *string, char *instruction, int *index)
 {
@@ -73,38 +47,41 @@ static int	search_for_instructions(char *string, char *instruction, int *index)
 		tmp++;
 		i++;
 	}
-	if (string[tmp] && !((string[tmp] >= 9 && string[tmp] <= 13)
-			|| string[tmp] == ' '))
+	if (string[tmp] && !is_whitespace(string[tmp]))
 		return (FALSE);
-	if (validate_instruction(instruction, "--bench") == FALSE
-		|| validate_instruction(instruction, "4") == FALSE)
-	{
-		*index = tmp;
-		return (TRUE);
-	}
-	return (FALSE);
-}
-
-static int	is_instruction(char *string, int *index, t_init_info *info)
-{
-	if (search_for_instructions(string, "--bench", index) == TRUE)
-	{
-		info->bench = TRUE;
-		return (TRUE);
-	}
-	if (search_for_instructions(string, "--simple", index) == TRUE)
-		info->strategy = SIMPLE;
-	else if (search_for_instructions(string, "--medium", index) == TRUE)
-		info->strategy = MEDIUM;
-	else if (search_for_instructions(string, "--complex", index) == TRUE)
-		info->strategy = COMPLEX;
-	else if (search_for_instructions(string, "--adaptive", index) == TRUE)
-		info->strategy = ADAPTIVE;
-	else
-		return (FALSE);
+	*index = tmp;
 	return (TRUE);
 }
 
+static int	set_strategy(t_init_info *info, int strategy)
+{
+	if (info->strategy != NONE)
+		return (FALSE);        // second algo flag -> error
+	info->strategy = strategy;
+	return (TRUE);
+}
+
+static int	is_instruction(char *s, int *index, t_init_info *info)
+{
+	if (search_for_instructions(s, "--bench", index) == TRUE)
+	{
+		if (info->bench == TRUE)
+			return (FALSE);    // duplicate --bench -> error
+		info->bench = TRUE;
+		return (TRUE);
+	}
+	if (search_for_instructions(s, "--simple", index) == TRUE)
+		return (set_strategy(info, SIMPLE));
+	if (search_for_instructions(s, "--medium", index) == TRUE)
+		return (set_strategy(info, MEDIUM));
+	if (search_for_instructions(s, "--complex", index) == TRUE)
+		return (set_strategy(info, COMPLEX));
+	if (search_for_instructions(s, "--adaptive", index) == TRUE)
+		return (set_strategy(info, ADAPTIVE));
+	return (FALSE);
+}
+
+// i remove is_digit(av[i][j]) ||  from else if (is_operator..)
 int	validate_args(char **av, int ac, t_init_info **info)
 {
 	int	i;
@@ -118,7 +95,7 @@ int	validate_args(char **av, int ac, t_init_info **info)
 		{
 			if ((av[i][j]) && (is_digit(av[i][j]) || av[i][j] == 32))
 				j++;
-			else if (is_digit(av[i][j]) || (is_operator(av[i][j])
+			else if ((is_operator(av[i][j])
 					&& (j == 0 || is_whitespace(av[i][j - 1]))
 						&& is_digit(av[i][j + 1])))
 				j++;
