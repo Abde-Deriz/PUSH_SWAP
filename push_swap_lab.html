@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Push_swap Lab</title>
+<meta name="claude:search" content="A push_swap visualizer for learning and training the two-stack sorting operations. Animate moves step by step, write your own sequence, get OK or KO, and compare with a generated solution.">
+<style>
+:root{--bg:#eef1f6;--pn:#fff;--tx:#18213a;--mu:#5d6780;--ln:#cfd6e4;--a:#3d63dd;--b:#0f9d8a;--hi:#f08a00;--ok:#16813d;--ko:#c92a3b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101522;--pn:#1a2133;--tx:#e8ecf6;--mu:#98a2bd;--ln:#303a54;--a:#7f9cff;--b:#36c9b4;--hi:#ffb020;--ok:#4cd07a;--ko:#ff6b78;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101522;--pn:#1a2133;--tx:#e8ecf6;--mu:#98a2bd;--ln:#303a54;--a:#7f9cff;--b:#36c9b4;--hi:#ffb020;--ok:#4cd07a;--ko:#ff6b78;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px system-ui,sans-serif;padding:10px}
+main{max-width:1200px;margin:auto}
+h1{font-size:18px;margin:0 12px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button,input,textarea{font:inherit;color:inherit;background:var(--pn);border:1px solid var(--ln);border-radius:6px;padding:4px 8px}
+button{cursor:pointer;font-size:12px}
+button:hover{border-color:var(--a)}
+button.on{background:var(--a);border-color:var(--a);color:var(--bg)}
+input[type=number]{width:68px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:10px;margin-top:10px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+section,aside{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:10px;min-width:0}
+#stage{position:relative;height:340px;margin:6px 0;overflow:hidden}
+#stage b{position:absolute;left:0;font-size:12px;color:var(--mu);font-weight:600}
+#mid{position:absolute;left:0;right:0;top:50%;border-top:2px solid var(--ln)}
+.el{position:absolute;background:var(--a);border-radius:3px 3px 0 0;font-size:10px;color:var(--bg);display:flex;justify-content:center;align-items:flex-end;overflow:hidden;transition:left var(--t),top var(--t),background var(--t)}
+.el.inb{background:var(--b)}.el.hit{background:var(--hi)}
+.el.v span{writing-mode:vertical-rl}
+#info{min-height:38px;margin:6px 0}
+#ops{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#ops button{font-family:ui-monospace,monospace}
+textarea{width:100%;height:100px;font-family:ui-monospace,monospace;margin:8px 0;resize:vertical}
+.list{display:flex;flex-wrap:wrap;gap:3px;max-height:130px;overflow:auto;margin:6px 0}
+.list i{font:12px ui-monospace,monospace;font-style:normal;padding:1px 5px;border:1px solid var(--ln);border-radius:4px;cursor:pointer}
+.list i.cur{background:var(--hi);color:var(--bg)}
+.ok{color:var(--ok)}.ko{color:var(--ko)}
+#verdict{font-weight:700;margin:6px 0}
+[hidden]{display:none!important}
+small{color:var(--mu)}
+</style></head><body><main>
+<div class="row"><h1>Push_swap Lab</h1><button id="tl" class="on">Learning</button><button id="tt">Training</button></div>
+<div class="row" style="margin-top:8px">
+<label>Count <input id="n" type="number" value="6" min="2" max="200"></label>
+<label>Min <input id="mn" type="number" value="0"></label>
+<label>Max <input id="mx" type="number" value="100"></label>
+<button data-r="0,10">0 to 10</button><button data-r="0,100">0 to 100</button><button data-r="-100,100">-100 to 100</button>
+<button id="rand">Random</button>
+</div>
+<div class="row" style="margin-top:6px"><input id="nums" style="flex:1;min-width:160px" aria-label="Numbers, top of stack first"><button id="use">Use these numbers</button></div>
+<div class="grid">
+<section>
+<small>Left is the top of each stack. Orange marks what the last operation moved.</small>
+<div id="stage"><b style="top:0">stack a</b><b style="top:calc(50% + 4px)">stack b</b><div id="mid"></div></div>
+<div class="row">
+<button id="reset">Reset</button><button id="undo">Undo</button><button id="redo">Redo</button>
+<button id="prev">◀ Prev</button><button id="play">▶ Play</button><button id="next">Next ▶</button>
+<label>Speed <input id="spd" type="range" min="0" max="1160" value="800"></label>
+</div>
+<div id="info" aria-live="polite"></div>
+</section>
+<aside>
+<div id="ops"></div>
+<textarea id="txt" placeholder="Write or paste operations, e.g.&#10;pb&#10;sa&#10;pa" aria-label="Your operations"></textarea>
+<div class="row"><button id="run">Run &amp; check</button><button id="copy">Copy</button><button id="paste">Paste</button><button id="bench">Bench</button><button id="reduce">Reduce</button><button id="sol">Show solution</button></div>
+<div id="verdict"></div>
+<small id="msg"></small>
+<div id="bn" hidden></div>
+<div id="lt"><small id="lh"></small></div><div class="list" id="list"></div>
+<button id="csol" hidden>Copy solution</button>
+</aside>
+</div></main>
+<script>
+const $=i=>document.getElementById(i);
+const D={sa:'Swap the first two elements of a',sb:'Swap the first two elements of b',ss:'sa and sb together',pa:'Move the top of b onto a',pb:'Move the top of a onto b',ra:'Rotate a up: first becomes last',rb:'Rotate b up: first becomes last',rr:'ra and rb together',rra:'Reverse rotate a: last becomes first',rrb:'Reverse rotate b: last becomes first',rrr:'rra and rrb together'};
+function apply(s,o){const{a,b}=s,h=[];
+const sw=x=>{if(x.length>1){[x[0],x[1]]=[x[1],x[0]];h.push(x[0],x[1])}},ps=(f,t)=>{if(f.length){t.unshift(f.shift());h.push(t[0])}},ro=x=>{if(x.length>1){x.push(x.shift());h.push(x[x.length-1])}},rv=x=>{if(x.length>1){x.unshift(x.pop());h.push(x[0])}};
+if(o=='pa')ps(b,a);else if(o=='pb')ps(a,b);else{const f=o.startsWith('rr')&&o!='rr'?rv:o[0]=='r'?ro:sw;const w=o=='ss'||o=='rr'||o=='rrr'?'ab':o.slice(-1);if(w.includes('a'))f(a);if(w.includes('b'))f(b)}return h}
+const state=(ops,k)=>{const s={a:[...base],b:[]};let h=[];for(let i=0;i<k;i++)h=apply(s,ops[i]);s.h=h;return s};
+const sorted=s=>!s.b.length&&s.a.every((v,i)=>!i||s.a[i-1]<v);
+function solve(){const s={a:[...base],b:[]},{a,b}=s,r=[];const go=(o,k=1)=>{while(k-->0){apply(s,o);r.push(o)}};
+const toMin=()=>{const i=a.indexOf(Math.min(...a));i<=a.length/2?go('ra',i):go('rra',a.length-i)};
+if(sorted(s))return r;
+if(a.filter((v,i)=>v>a[(i+1)%a.length]).length==1){toMin();return r}
+while(a.length>3)go('pb');
+if(a.length==3){const m=a.indexOf(Math.max(...a));if(m==0)go('ra');if(m==1)go('rra')}
+if(a[0]>a[1])go('sa');
+while(b.length){let best;b.forEach((x,i)=>{let j=-1;a.forEach((v,k)=>{if(v>x&&(j<0||v<a[j]))j=k});if(j<0)j=a.indexOf(Math.min(...a));
+const di=(b.length-i)%b.length,dj=(a.length-j)%a.length;
+for(const c of[[Math.max(i,j),'rr',Math.min(i,j),j>i?'ra':'rb',Math.abs(i-j)],[Math.max(di,dj),'rrr',Math.min(di,dj),dj>di?'rra':'rrb',Math.abs(di-dj)],[i+dj,'rb',i,'rra',dj],[di+j,'rrb',di,'ra',j]])if(!best||c[0]<best[0])best=c});
+go(best[1],best[2]);go(best[3],best[4]);go('pa')}
+toMin();return r}
+const parse=t=>t.replace(/\\[nrt]/g,' ').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+let base=[],solution=[],tab='learn',T,showSol=false,sp=0,timer=null,clip='',els=new Map();
+const M=()=>T[tab],ops=()=>showSol?solution:M().ops,pos=()=>showSol?sp:M().p,setPos=v=>{showSol?sp=v:M().p=v};
+const stop=()=>{clearInterval(timer);timer=null;$('play').textContent='▶ Play'};
+const blank=()=>({ops:[],p:0,u:[],r:[],text:'',ran:false});
+const msg=t=>$('msg').textContent=t;
+function setBase(v){stop();base=v;solution=solve();T={learn:blank(),train:blank()};showSol=false;sp=0;$('nums').value=v.join(' ');$('txt').value='';
+els.forEach(e=>e.remove());els=new Map();const rank=[...v].sort((x,y)=>x-y);
+v.forEach(x=>{const e=document.createElement('div');e.className='el'+(v.length>14?' v':'');e.title=x;if(v.length<=40)e.innerHTML='<span>'+x+'</span>';e.rk=(rank.indexOf(x)+1)/v.length;$('stage').appendChild(e);els.set(x,e)});msg('');draw()}
+function draw(){const m=M(),o=ops(),p=pos(),s=state(o,p),n=base.length;
+for(const[k,l]of[['a',s.a],['b',s.b]])l.forEach((v,i)=>{const e=els.get(v),h=8+e.rk*34;e.style.left=i/n*100+'%';e.style.width=`calc(${100/n}% - ${n>80?0:2}px)`;e.style.height=h+'%';e.style.top=(k=='a'?50:100)-h+'%';e.classList.toggle('inb',k=='b');e.classList.toggle('hit',s.h.includes(v))});
+const last=o[p-1];$('info').innerHTML=`<b>${showSol?'Solution':'Your moves'}: step ${p} / ${o.length}</b><br>`+(last?`<b>${last}</b>: ${D[last]}${s.h.length?' (moved '+s.h.slice(0,4).join(', ')+')':' (nothing to move)'}`:'<small>Start position</small>');
+const f=state(m.ops,m.ops.length),v=$('verdict');
+if(m.ops.length&&(tab=='learn'||m.ran)){const good=sorted(f);v.className=good?'ok':'ko';const d=m.ops.length-solution.length;v.textContent=(good?'OK':'KO, not sorted yet')+`: you ${m.ops.length} ops, solution ${solution.length}`+(good?d>0?` (${d} more)`:d<0?` (you beat it by ${-d})`:' (same)':'')}else v.textContent='';
+$('lt').hidden=false;$('lh').textContent=showSol?'Solution operations (tap to jump)':'Your operations (tap to jump)';
+$('list').innerHTML='';o.forEach((x,i)=>{const e=document.createElement('i');e.textContent=x;e.title=D[x];if(i==p-1)e.className='cur';e.onclick=()=>{stop();setPos(i+1);draw()};$('list').appendChild(e)});
+const c={};o.forEach(x=>c[x]=(c[x]||0)+1);$('bn').textContent=Object.entries(c).map(([k,q])=>k+' ×'+q).join(', ')||'No operations yet';
+$('ops').hidden=tab=='train';$('reduce').hidden=tab=='train';$('csol').hidden=!showSol;$('sol').textContent=showSol?'Hide solution':'Show solution'}
+function commit(list,p){const m=M();m.u.push([m.ops,m.p]);m.r=[];m.ops=list;m.p=p;showSol=false;$('txt').value=list.join('\n')}
+function load(){const l=parse($('txt').value),bad=l.findIndex(x=>!Object.hasOwn(D,x));if(bad>=0){msg(`Error: “${l[bad]}” (operation ${bad+1}) is not valid.`);return false}msg('');if(l.join()!=M().ops.join()){commit(l,0);M().ran=false}else showSol=false;return true}
+function play(){if(timer)return stop(),draw();if(pos()>=ops().length)setPos(0);draw();const ms=1200-$('spd').value;document.documentElement.style.setProperty('--t',Math.min(ms*.8,500)+'ms');
+$('play').textContent='❚❚ Pause';timer=setInterval(()=>{if(pos()>=ops().length)return stop();setPos(pos()+1);draw()},ms)}
+for(const k in D){const b=document.createElement('button');b.textContent=k;b.title=D[k];b.onmouseenter=b.onfocus=()=>msg(k+': '+D[k]);b.onclick=()=>{stop();const m=M(),at=showSol?m.ops.length:m.p;commit([...m.ops.slice(0,at),k],at+1);draw()};$('ops').appendChild(b)}
+$('spd').oninput=()=>{if(timer){stop();play()}};
+$('prev').onclick=()=>{stop();setPos(Math.max(0,pos()-1));draw()};
+$('next').onclick=()=>{stop();setPos(Math.min(ops().length,pos()+1));draw()};
+$('play').onclick=play;
+const hist=(from,to)=>{stop();const m=M();if(!m[from].length)return;m[to].push([m.ops,m.p]);[m.ops,m.p]=m[from].pop();showSol=false;$('txt').value=m.ops.join('\n');draw()};
+$('undo').onclick=()=>hist('u','r');$('redo').onclick=()=>hist('r','u');
+$('reset').onclick=()=>{stop();commit([],0);M().ran=false;sp=0;msg('');draw()};
+$('run').onclick=()=>{stop();if(!load())return;M().ran=true;M().p=0;play()};
+$('txt').onchange=()=>{if(tab=='learn'&&load())draw()};
+async function copy(list){clip=list.join('\n');let done=false;try{await navigator.clipboard.writeText(clip);done=true}catch(e){const t=document.createElement('textarea');t.value=clip;document.body.appendChild(t);t.select();try{done=document.execCommand('copy')}catch(x){}t.remove()}msg(done?`Copied ${list.length} operations.`:'Saved for the Paste button inside this app.')}
+$('copy').onclick=()=>copy(parse($('txt').value));$('csol').onclick=()=>copy(solution);
+$('paste').onclick=async()=>{stop();let t='';try{t=await navigator.clipboard.readText()}catch(e){t=clip}if(!t){$('txt').focus();return msg('Press Ctrl+V (or long-press) in the box, then Run.')}$('txt').value=parse(t).join('\n');if(load()){M().ran=false;draw();msg('Pasted. Press Run & check.')}};
+$('bench').onclick=()=>$('bn').hidden=!$('bn').hidden;
+$('reduce').onclick=()=>{stop();if(!load())return;let l=[...M().ops];const key=x=>{const s=state(x,x.length);return s.a+'|'+s.b},goal=key(l),before=l.length,why=[];
+const J={'sa sb':'ss','sb sa':'ss','ra rb':'rr','rb ra':'rr','rra rrb':'rrr','rrb rra':'rrr'};for(const x of['sa sa','sb sb','ss ss','ra rra','rra ra','rb rrb','rrb rb','rr rrr','rrr rr','pa pb','pb pa'])J[x]='';
+for(let i=0;i<l.length-1;i++){const k=l[i]+' '+l[i+1];if(k in J){const c=[...l.slice(0,i),...(J[k]?[J[k]]:[]),...l.slice(i+2)];if(key(c)==goal){l=c;why.push(k+' → '+(J[k]||'nothing'));i=Math.max(-1,i-2)}}}
+if(l.length<before){commit(l,0);draw();msg(`Reduced ${before} → ${l.length}. ${why.slice(0,5).join('; ')}`)}else msg('No adjacent pair to merge or cancel.')};
+$('sol').onclick=()=>{stop();showSol=!showSol;sp=0;draw()};
+function go(t){stop();M().text=$('txt').value;tab=t;showSol=false;$('txt').value=M().text;$('tl').className=t=='learn'?'on':'';$('tt').className=t=='train'?'on':'';msg(t=='train'?'Read the numbers, write your operations, then Run & check.':'');draw()}
+$('tl').onclick=()=>go('learn');$('tt').onclick=()=>go('train');
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{[$('mn').value,$('mx').value]=b.dataset.r.split(',');random()});
+function random(){let lo=Math.trunc(+$('mn').value),hi=Math.trunc(+$('mx').value);if(lo>hi)[lo,hi]=[hi,lo];const want=Math.max(2,Math.min(200,Math.trunc(+$('n').value)||6)),set=new Set(),n=Math.min(want,hi-lo+1);if(n<2)return msg('Max must be larger than Min.');while(set.size<n)set.add(lo+Math.floor(Math.random()*(hi-lo+1)));setBase([...set]);if(n<want)msg(`This range holds only ${n} different numbers.`)}
+$('rand').onclick=random;
+$('use').onclick=()=>{const w=$('nums').value.trim().split(/[\s,]+/),v=w.map(Number);if(w.length<2||w.length>200||!v.every(Number.isInteger)||new Set(v).size<v.length)return msg('Enter 2 to 200 different whole numbers.');setBase(v)};
+document.onkeydown=e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key=='ArrowLeft')$('prev').click();if(e.key=='ArrowRight')$('next').click()};
+document.documentElement.style.setProperty('--t','300ms');
+T={learn:blank(),train:blank()};random();
+</script></body></html>

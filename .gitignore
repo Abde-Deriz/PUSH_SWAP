@@ -1,0 +1,10 @@
+a.out
+own_push_swap.h
+*.txt
+tmps/
+TASKS/
+summarize.md
+test_parser.sh
+testcpy.c
+
+
