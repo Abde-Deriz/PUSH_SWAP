@@ -20,10 +20,10 @@ Your sorting needs PISTO's operations (task 2) and `utils/stack_utils.c`.
 - [x] `compute_disorder`, before any move
 ## 5.1. Small cases
 
-- [x] `is_sorted`
-- [ ] Sort 2 elements
-- [ ] Sort 3 elements
-- [ ] Use these shortcuts in adaptive mode only
+- [x] `is_sorted` // we use disorder if 0.0 or size < 6
+- [x] Sort 2 elements
+- [x] Sort 3 elements
+- [x] Use these shortcuts in adaptive mode only
 ## 6. Simple: selection sort adaptation, O(n²)
 
 - [ ] Find the position of the smallest in `a`

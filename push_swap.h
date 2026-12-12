@@ -68,8 +68,6 @@ int parse_args(int ac, char **av,t_init_info **info);
 int validate_args(char **av,int ac, t_init_info **info);
 int fill_stack_a(t_init_info *stack,char **av,int ac);
 
-
-
 // linked list helpers
 t_list *create_node(int val);
 t_list *append_value(int *arr, int size);
@@ -86,6 +84,11 @@ int	ft_strcmp(char *s1, char *s2);
 int	is_digit(int c);
 int	is_whitespace(int c);
 int	is_operator(int c);
+// my tasks prototypes
+void	set_index(t_list *a);
+void print_index(t_list *list, int size);
+double compute_disorder(t_list *list , int size);
+
 
 // operations
 void sa(t_list **stack_a ,t_stacks *stacks);
@@ -101,4 +104,3 @@ void rrb(t_list **stack_b ,t_stacks *stacks);
 void rrr(t_list **stack_a,t_list **stack_b, t_stacks *stacks);
 
 #endif  
- 

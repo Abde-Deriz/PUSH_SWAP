@@ -111,26 +111,8 @@ double compute_disorder(t_list *list , int size)
 	return (mistakes / total_pairs);
 }
 
-int main(void)
-{
-    t_list *stack_a;
 
-    stack_a = NULL;
-
-    // Original array: {42, 10, 30, 5, 20}
-    add_back(&stack_a, 5);
-	add_back(&stack_a, 1);
-    add_back(&stack_a, 10);  
-
-	/*
-    add_back(&stack_a, -5);
-    add_back(&stack_a, 20);
-    add_back(&stack_a, 30);
-    add_back(&stack_a, -42);
-    add_back(&stack_a, 10);  
-	add_back(&stack_a, 11);
-	add_back(&stack_a, 1);
-	*/
+/*
 
     printf("Before normalization:\n");
     print_list(stack_a);
@@ -148,11 +130,62 @@ int main(void)
 	else
 		printf("complex\n");
 
-    normalize(stack_a);
+*/
+int main(void)
+{
+    t_list *stack_a;
 
+    stack_a = NULL;
+
+    // Original array: {42, 10, 30, 5, 20}
+
+    add_back(&stack_a, -5);
+    add_back(&stack_a, 20);
+    add_back(&stack_a, 30);
+    add_back(&stack_a, -42);
+    add_back(&stack_a, 10);  
+	add_back(&stack_a, 11);
+	add_back(&stack_a, 1);
+	/*
+    add_back(&stack_a, -5);
+    add_back(&stack_a, 20);
+    add_back(&stack_a, 30);
+    add_back(&stack_a, -42);
+    add_back(&stack_a, 10);  
+	add_back(&stack_a, 11);
+	add_back(&stack_a, 1);
+	*/
+
+    print_list(stack_a);
+    normalize(stack_a);
     printf("\nAfter normalization:\n");
     print_list(stack_a);
-
+// for simple find 
     free_list(stack_a);
     return (0);
 }
+void sort_simple(t_stacks *stack)
+{
+	int min;
+	// loop find min
+	// evey min fin , swap it
+}
+
+
+/*
+in c language 
+how choose best algo use for O n^2
+
+how calcul complexity by 10 100 10000 100000
+Simple algorithm (O(n
+2
+)):
+Implement at least one baseline algorithm in the O(n
+2
+) class. Examples include:
+• Insertion sort adaptation
+• Selection sort adaptation
+• Bubble sort adaptation
+• Simple min/max extraction methods
+
+*/

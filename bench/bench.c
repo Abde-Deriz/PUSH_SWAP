@@ -6,13 +6,13 @@
 /*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 11:20:36 by askantar          #+#    #+#             */
-/*   Updated: 2026/12/11 15:02:38 by askantar         ###   ########.fr       */
+/*   Updated: 2026/12/12 09:38:29 by askantar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 /*
 in this bench print operation from struct t_stacks
-
+// for creat bench.txt use ft_printf use fd = 2
 use pointer of array
 
 void print_operation(int index)
@@ -30,35 +30,23 @@ void print_operation(int index)
 }
 
 */
+/*
 
-#include "../push_swap.h"
+#define VAR_INT(name, value) \
+    (Variable){name, TYPE_INT, {.i = value}}
 
-double compute_disorder(t_list *list , int size)
-{
-	t_list *current;
-	t_list *compare;
-	double mistakes = 0;
-	double total_pairs = 0;
-	if (size < 2 || !list)
-		return (0.0);
-	if (size < 6)
-		return (1.0); // mean set small sort
-	current = list;
-	while (current)
-	{
-		compare = current->next;
-		while (compare)
-		{
-			total_pairs++;
-			if (current->index > compare->index) // can also use value
-				mistakes++;
-			compare = compare->next;
-		}
-		current = current->next;
-	}
-	if (total_pairs == 0.0)
-		return (0.0);
-	return (mistakes / total_pairs);
-}
+#define VAR_FLOAT(name, value) \
+    (Variable){name, TYPE_FLOAT, {.f = value}}
+
+#define VAR_STRING(name, value) \
+    (Variable){name, TYPE_STRING, {.s = value}}
+
+Variable vars[] = {
+    VAR_INT("iterations", 100000),
+    VAR_FLOAT("duration", 2.45f),
+    VAR_STRING("operation", "addition")
+};
+
+*/
 
 
