@@ -12,6 +12,9 @@ void	init_(t_init_info *info, t_stacks *stacks)
 	stacks->b = NULL;
 	stacks->size_a = 0;
 	stacks->size_b = 0;
+	int i = 0;
+	while (i < 11)
+        stacks->ops[i++] = 0;
 }
 int prepare_args(t_init_info *infos, t_stacks *stacks, char **av, int ac)
 {
@@ -46,8 +49,9 @@ int main(int ac,char **av)
 	isValid = prepare_args(infos,stacks,av,ac);
 	if(isValid == TRUE)
 	{
-		// print_list(stacks->a);
-		print_list(stacks->b);
+		set_index(stacks->a);
+		simple(stacks, stacks->size_a);
+		//complex(&stacks->a, &stacks->b , stacks);
 	}
 	else if(isValid == ERROR)
 		return (FALSE);

@@ -6,7 +6,7 @@
 /*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:15:07 by askantar          #+#    #+#             */
-/*   Updated: 2026/12/08 20:31:06 by askantar         ###   ########.fr       */
+/*   Updated: 2026/12/13 15:32:04 by askantar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,7 @@ void	ft_putstr(const char *s)
 		write(1, &s[i], 1);
 		i++;
 	}
+	write(1, "\n", 1);
 }
 
 char	*ft_strcpy(char *str, int bytes)

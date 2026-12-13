@@ -5,7 +5,6 @@ FILES	= parse_args.c validate_args.c \
 
 SRCS	= $(addprefix $(FOLDER),$(FILES))
 
-
 FOLDER1	= operations/
 FILES1	= push_op.c rotate_op.c \
 		  rrotate_op.c swap_op.c 
@@ -13,7 +12,19 @@ FILES1	= push_op.c rotate_op.c \
 SRCS1	= $(addprefix $(FOLDER1),$(FILES1))
 
 
+FOLDER2	= sort/
+FILES2	= simple.c complex.c
+
+SRCS2	= $(addprefix $(FOLDER2),$(FILES2))
+
+
+FOLDER3	= utils/
+FILES3	= index.c
+
+SRCS3	= $(addprefix $(FOLDER3),$(FILES3))
+
+
 all :
-	cc -Wall -Wextra -Werror main.c  $(SRCS) $(SRCS1)
+	cc -Wall -Wextra -Werror main.c  $(SRCS) $(SRCS1) $(SRCS2) $(SRCS3)
 run :
 	./a.out

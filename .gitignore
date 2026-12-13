@@ -6,5 +6,6 @@ TASKS/
 summarize.md
 test_parser.sh
 testcpy.c
-
+*.py
+normalizationlearn.c
 

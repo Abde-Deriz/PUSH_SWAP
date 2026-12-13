@@ -1,38 +1,67 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   rrotate_op.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/13 15:56:32 by askantar          #+#    #+#             */
+/*   Updated: 2026/12/13 16:01:20 by askantar         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../push_swap.h"
+
+static void reverse_rotate(t_list **stack)
+{
+    t_list  *last;
+    if (!stack || !*stack || !(*stack)->next)
+        return ;
+
+    last = list_last(*stack);
+    last->prev->next = NULL;
+    last->prev = NULL;
+    last->next = *stack;
+    (*stack)->prev = last;
+    *stack = last;
+}
 
 void    rra(t_list **stack_a, t_stacks *stacks)
 {
-    t_list  *last;
-    if (!stack_a || !*stack_a || !(*stack_a)->next)
+    if (!stack_a || !*stack_a || !(*stack_a)->next || !stacks)
         return ;
-
-    last = list_last(*stack_a);
-    last->prev->next = NULL;
-    last->prev = NULL;
-    last->next = *stack_a;
-    (*stack_a)->prev = last;
-    *stack_a = last;
+    reverse_rotate(stack_a);
     stacks->ops[rra_op]++;
+    ft_putstr("rra");
 }
 
 void    rrb(t_list **stack_b, t_stacks *stacks)
 {
-    t_list  *last;
-    if (!stack_b || !*stack_b || !(*stack_b)->next)
+    if (!stack_b || !*stack_b || !(*stack_b)->next || !stacks)
         return ;
-
-    last = list_last(*stack_b);
-    last->prev->next = NULL;
-    last->prev = NULL;
-    last->next = *stack_b;
-    (*stack_b)->prev = last;
-    *stack_b = last;
+    reverse_rotate(stack_b);
     stacks->ops[rrb_op]++;
+    ft_putstr("rrb");
 }
 
-void    rrr(t_list **stack_a,t_list **stack_b, t_stacks *stacks)
+void    rrr(t_list **stack_a, t_list **stack_b, t_stacks *stacks)
 {
-    rra(stack_a,stacks);
-    rrb(stack_b,stacks);
+    int a_valid;
+    int b_valid;
+
+    if (!stacks)
+        return ;
+
+    a_valid = (stack_a && *stack_a && (*stack_a)->next);
+    b_valid = (stack_b && *stack_b && (*stack_b)->next);
+    if (!a_valid && !b_valid)
+        return ;
+
+    if (a_valid)
+        reverse_rotate(stack_a);
+    if (b_valid)
+        reverse_rotate(stack_b);
+
     stacks->ops[rrr_op]++;
+    ft_putstr("rrr");
 }

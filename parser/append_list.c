@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   append_list.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: melmaslo <melmaslo@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:28:12 by askantar          #+#    #+#             */
-/*   Updated: 2026/12/10 17:34:27 by melmaslo         ###   ########.fr       */
+/*   Updated: 2026/12/12 20:37:33 by askantar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@ t_list	*create_node(int value)
 	if (!node)
 		return (NULL);
 	node->value = value;
+	node->index = -1; // to non valid in normalization
 	node->next = NULL;
 	node->prev = NULL;
 	return (node);

@@ -26,11 +26,11 @@ Your sorting needs PISTO's operations (task 2) and `utils/stack_utils.c`.
 - [x] Use these shortcuts in adaptive mode only
 ## 6. Simple: selection sort adaptation, O(n²)
 
-- [ ] Find the position of the smallest in `a`
-- [ ] Bring it to the top with `ra` or `rra` (shorter way)
-- [ ] `pb`, repeat until `a` is empty
-- [ ] `pa` until `b` is empty
-- [ ] Test with `--simple`: 1, 2, 3, 100 numbers
+- [x] Find the position of the smallest in `a`
+- [x] Bring it to the top with `ra` or `rra` (shorter way)
+- [x] `pb`, repeat until `a` is empty
+- [x] `pa` until `b` is empty
+- [x] Test with `--simple`: 1, 2, 3, 100 numbers
 
 ## 7. Medium: chunk sort, O(n√n)
 
@@ -77,11 +77,11 @@ Your sorting needs PISTO's operations (task 2) and `utils/stack_utils.c`.
 
 **Role:** Simple: selection sort adaptation, O(n²) (`--simple`).
 
-- [ ] Find the position of the smallest in `a`
-- [ ] Bring it to the top with `ra` or `rra` (shorter way)
-- [ ] `pb`, repeat until `a` is empty
-- [ ] `pa` until `b` is empty
-- [ ] Test with `--simple`: 1, 2, 3, 100 numbers
+- [x] Find the position of the smallest in `a`
+- [x] Bring it to the top with `ra` or `rra` (shorter way)
+- [x] `pb`, repeat until `a` is empty
+- [x] `pa` until `b` is empty
+- [x] Test with `--simple`: 1, 2, 3, 100 numbers
 
 ## sort/medium.c
 
@@ -136,3 +136,9 @@ Your sorting needs PISTO's operations (task 2) and `utils/stack_utils.c`.
 - [ ] Explain each algorithm, thresholds and complexity
 - [ ] Contributions of both learners
 - [ ] Resources and AI use
+
+
+- --------- missing tasks -------
+- [ ] for max int print error and +digit
+- [ ] creat bench.sh for rating best algo (respect subject)
+

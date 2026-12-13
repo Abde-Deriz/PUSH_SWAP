@@ -6,7 +6,7 @@
 /*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 11:20:39 by askantar          #+#    #+#             */
-/*   Updated: 2026/12/11 11:26:54 by askantar         ###   ########.fr       */
+/*   Updated: 2026/12/13 15:34:45 by askantar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,16 +36,17 @@ void	set_index(t_list *a)
 		current = current->next;
 	}
 }
-
 void print_index(t_list *list, int size)
 {
     printf("%-10s | %-10s\n", "Index", "Value");
     printf("-----------------------\n");
 
-    for (int i = 0; i < size; i++) {
+    for (int i = 0; i < size && list; i++)
+    {
         printf("%-10d | %-10d\n",
                list->index,
                list->value);
+        list = list->next;
     }
 }
 

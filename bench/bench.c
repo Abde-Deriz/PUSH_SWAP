@@ -6,7 +6,7 @@
 /*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 11:20:36 by askantar          #+#    #+#             */
-/*   Updated: 2026/12/12 09:38:29 by askantar         ###   ########.fr       */
+/*   Updated: 2026/12/12 10:10:32 by askantar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,4 +49,16 @@ Variable vars[] = {
 
 */
 
-
+#include <stdio.h>
+void khikha()
+{
+	int a = 0;
+}
+int main()
+{
+	int a = 10;
+	int b = 10;
+	int c = 10;
+	int d = 10;
+	khikha();
+}
