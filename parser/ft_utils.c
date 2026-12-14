@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_utils.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: melmaslo <melmaslo@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:15:07 by askantar          #+#    #+#             */
-/*   Updated: 2026/12/13 15:32:04 by askantar         ###   ########.fr       */
+/*   Updated: 2026/12/14 09:43:32 by melmaslo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,11 +28,11 @@ static void	white_sign_escape(const char *nptr, int *i, int *sign)
 	}
 }
 
-int	ft_atoi(const char *nptr)
+int	ft_atoi(const char *nptr,t_init_info *info)
 {
 	int	i;
 	int	sign;
-	int	result;
+	long	result;
 
 	sign = 1;
 	i = 0;
@@ -41,6 +41,11 @@ int	ft_atoi(const char *nptr)
 	while (nptr[i] >= '0' && nptr[i] <= '9')
 	{
 		result = result * 10 + (nptr[i] - '0');
+		if (result * sign > INT_MAX || result * sign < INT_MIN)
+		{
+			info->overflow = 1;
+			return (0);  
+		}
 		i++;
 	}
 	return (result * sign);
@@ -56,7 +61,6 @@ void	ft_putstr(const char *s)
 		write(1, &s[i], 1);
 		i++;
 	}
-	write(1, "\n", 1);
 }
 
 char	*ft_strcpy(char *str, int bytes)

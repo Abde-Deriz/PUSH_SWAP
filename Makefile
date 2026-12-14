@@ -19,7 +19,7 @@ SRCS2	= $(addprefix $(FOLDER2),$(FILES2))
 
 
 FOLDER3	= utils/
-FILES3	= index.c disorder.c
+FILES3	= index.c disorder.c set_strategy.c
 
 SRCS3	= $(addprefix $(FOLDER3),$(FILES3))
 

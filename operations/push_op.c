@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_op.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: melmaslo <melmaslo@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:54:01 by melmaslo          #+#    #+#             */
-/*   Updated: 2026/12/13 16:05:36 by askantar         ###   ########.fr       */
+/*   Updated: 2026/12/13 16:07:40 by melmaslo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ void pa(t_list **stack_a, t_list **stack_b, t_stacks *stacks)
         (*stack_a)->prev = tmp;
     *stack_a = tmp;
     stacks->ops[pa_op]++;
-    ft_putstr("pa");
+    ft_putstr("pa\n");
 }
 
 void pb(t_list **stack_a, t_list **stack_b, t_stacks *stacks)
@@ -47,5 +47,5 @@ void pb(t_list **stack_a, t_list **stack_b, t_stacks *stacks)
         (*stack_b)->prev = tmp;
     *stack_b = tmp;
 	stacks->ops[pb_op]++;
-    ft_putstr("pb");
+    ft_putstr("pb\n");
 }

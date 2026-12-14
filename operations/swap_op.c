@@ -3,15 +3,12 @@
 /*                                                        :::      ::::::::   */
 /*   swap_op.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: melmaslo <melmaslo@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 10:50:02 by melmaslo          #+#    #+#             */
-/*   Updated: 2026/12/13 16:05:25 by askantar         ###   ########.fr       */
+/*   Updated: 2026/12/13 16:07:35 by melmaslo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-#include "../push_swap.h"
-
 
 #include "../push_swap.h"
 
@@ -46,7 +43,7 @@ void    sa(t_list **stack_a, t_stacks *stacks)
 
     swap(stack_a);
     stacks->ops[sa_op]++;
-    ft_putstr("sa");
+    ft_putstr("sa\n");
 }
 
 void    sb(t_list **stack_b, t_stacks *stacks)
@@ -56,7 +53,7 @@ void    sb(t_list **stack_b, t_stacks *stacks)
 
     swap(stack_b);
     stacks->ops[sb_op]++;
-    ft_putstr("sb");
+    ft_putstr("sb\n");
 }
 
 void    ss(t_list **stack_a, t_list **stack_b, t_stacks *stacks)
@@ -75,5 +72,5 @@ void    ss(t_list **stack_a, t_list **stack_b, t_stacks *stacks)
     swap(stack_a);
     swap(stack_b);
     stacks->ops[ss_op]++;
-    ft_putstr("ss");
+    ft_putstr("ss\n");
 }

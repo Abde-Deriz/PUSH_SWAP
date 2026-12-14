@@ -1,7 +1,7 @@
 #!/bin/bash
 
 EXEC="./push_swap"
-SIZES=(10 20 50 100 500)
+SIZES=(10 20 50 100 500 1000)
 ALGOS=("simple" "medium" "complex")
 
 if [ ! -x "$EXEC" ]; then

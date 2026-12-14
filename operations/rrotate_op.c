@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   rrotate_op.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: melmaslo <melmaslo@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/13 15:56:32 by askantar          #+#    #+#             */
-/*   Updated: 2026/12/13 16:01:20 by askantar         ###   ########.fr       */
+/*   Created: 2026/12/13 16:07:29 by melmaslo          #+#    #+#             */
+/*   Updated: 2026/12/13 16:07:30 by melmaslo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void    rra(t_list **stack_a, t_stacks *stacks)
         return ;
     reverse_rotate(stack_a);
     stacks->ops[rra_op]++;
-    ft_putstr("rra");
+    ft_putstr("rra\n");
 }
 
 void    rrb(t_list **stack_b, t_stacks *stacks)
@@ -41,7 +41,7 @@ void    rrb(t_list **stack_b, t_stacks *stacks)
         return ;
     reverse_rotate(stack_b);
     stacks->ops[rrb_op]++;
-    ft_putstr("rrb");
+    ft_putstr("rrb\n");
 }
 
 void    rrr(t_list **stack_a, t_list **stack_b, t_stacks *stacks)
@@ -63,5 +63,5 @@ void    rrr(t_list **stack_a, t_list **stack_b, t_stacks *stacks)
         reverse_rotate(stack_b);
 
     stacks->ops[rrr_op]++;
-    ft_putstr("rrr");
+    ft_putstr("rrr\n");
 }

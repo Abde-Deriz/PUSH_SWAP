@@ -3,48 +3,52 @@
 /*                                                        :::      ::::::::   */
 /*   rotate_op.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: melmaslo <melmaslo@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/13 15:56:26 by askantar          #+#    #+#             */
-/*   Updated: 2026/12/13 16:05:05 by askantar         ###   ########.fr       */
+/*   Created: 2026/12/13 16:07:23 by melmaslo          #+#    #+#             */
+/*   Updated: 2026/12/13 16:07:23 by melmaslo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
+
 static void rotate(t_list **stack)
 {
     t_list *last;
     t_list *tmp;
+
     if (!stack || !*stack || !(*stack)->next)
+
         return;
+
     tmp = (*stack)->next;
     last = list_last(*stack);
-	
+
     last->next = *stack;
     (*stack)->prev = last;
     (*stack)->next = NULL;
-	
-	tmp->prev = NULL;
-    (*stack) = tmp;
+
+    tmp->prev = NULL;
+    *stack = tmp;
 }
 
 void ra(t_list **stack_a ,t_stacks *stacks)
 {
-    if (!stack_a || !*stack_a || !(*stack_a)->next || !stacks)
+    if (!stack_a || !*stack_a || !(*stack_a)->next)
         return;
     rotate(stack_a);
     stacks->ops[ra_op]++;
-    ft_putstr("ra");
+    ft_putstr("ra\n");
 }
 
 void rb(t_list **stack_b ,t_stacks *stacks)
 {
-    if (!stack_b || !*stack_b || !(*stack_b)->next || !stacks)
+    if (!stack_b || !*stack_b || !(*stack_b)->next)
         return;
     rotate(stack_b);
     stacks->ops[rb_op]++;
-    ft_putstr("rb");
+    ft_putstr("rb\n");
 }
 void rr(t_list **stack_a, t_list **stack_b, t_stacks *stacks)
 {
@@ -63,5 +67,5 @@ void rr(t_list **stack_a, t_list **stack_b, t_stacks *stacks)
         rotate(stack_b);
 
     stacks->ops[rr_op]++;
-    ft_putstr("rr");
+    ft_putstr("rr\n");
 }

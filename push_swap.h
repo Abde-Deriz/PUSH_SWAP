@@ -4,6 +4,7 @@
 #include <unistd.h>
 #include <stdlib.h>
 #include <stdio.h>
+#include <limits.h>
 
 #define TRUE 0
 #define FALSE 1
@@ -44,9 +45,10 @@ typedef struct s_init_info
 {
     int *num_args;
     int bench;
+    int overflow;
 	t_stratery strategy;
+	double		disorder;
 }t_init_info;
-
 
 typedef struct s_stacks
 {
@@ -58,7 +60,7 @@ typedef struct s_stacks
 }    t_stacks;
 
 void ft_putstr(const char *s);
-int	ft_atoi(const char *nptr);
+int	ft_atoi(const char *nptr,t_init_info *info);
 char	*ft_strcpy(char *str, int bytes);
 
 // parsing headerfiles
@@ -74,7 +76,6 @@ void	lstdelone(t_list *lst);
 void listadd_front(t_list **lst, t_list *new);
 t_list *list_last(t_list *list);
 void print_list(t_list *list);
-
 
 // checking & validation char
 int check_duplicate(int *arr, int size);
@@ -103,6 +104,11 @@ void rrr(t_list **stack_a,t_list **stack_b, t_stacks *stacks);
 void simple(t_stacks *stack, int size);
 void medium(t_stacks *stacks);
 void complex(t_list **stack_a,t_list **stack_b ,t_stacks *i_stack);
+
+
+void set_algo( t_stacks *stacks, t_init_info *info );
+void select_algo(t_stacks *stacks, t_init_info *info);
+void	run_algo(t_stacks *stacks, t_init_info *info);
 
 #endif  
  

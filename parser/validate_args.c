@@ -6,7 +6,7 @@
 /*   By: melmaslo <melmaslo@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 18:07:02 by askantar          #+#    #+#             */
-/*   Updated: 2026/12/10 17:20:42 by melmaslo         ###   ########.fr       */
+/*   Updated: 2026/12/14 09:49:30 by melmaslo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,7 +99,8 @@ int	validate_args(char **av, int ac, t_init_info **info)
 				&& (j == 0 || is_whitespace(av[i][j - 1]))
 						&& is_digit(av[i][j + 1])))
 				j++;
-			else if (av[i][j] == '-' && av[i][j + 1] == '-')
+			else if ((j == 0 || is_whitespace(av[i][j - 1])) 
+				&& av[i][j] == '-' && av[i][j + 1] == '-')
 			{
 				if (is_instruction(av[i], &j, *info) == FALSE)
 					return (FALSE);

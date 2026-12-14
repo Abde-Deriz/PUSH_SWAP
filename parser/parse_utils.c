@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: melmaslo <melmaslo@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 21:11:24 by askantar          #+#    #+#             */
-/*   Updated: 2026/12/14 09:40:27 by askantar         ###   ########.fr       */
+/*   Updated: 2026/12/14 09:43:00 by melmaslo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ static int	arguments_count(char **av, int ac)
 	return (args_count);
 }
 
-static void	fill_number(char *str, int *arguments, int j)
+static void	fill_number(char *str, int *arguments, int j,t_init_info *stack)
 {
 	int			f;
 	int			add_number;
@@ -56,7 +56,7 @@ static void	fill_number(char *str, int *arguments, int j)
 		if (is_whitespace(str[j + 1]) || str[j + 1] == '\0')
 		{
 			number = ft_strcpy(&str[f], j - f + 1);
-			add_number = ft_atoi(number);
+			add_number = ft_atoi(number,stack);
 			free(number);
 			arguments[arg_index] = add_number;
 			arg_index++;
@@ -65,7 +65,7 @@ static void	fill_number(char *str, int *arguments, int j)
 	}
 }
 
-static void	fill_arguments(int *arguments, char **av, int ac)
+static void	fill_arguments(int *arguments, char **av, int ac,t_init_info *stack)
 {
 	int	i;
 	int	j;
@@ -78,7 +78,7 @@ static void	fill_arguments(int *arguments, char **av, int ac)
 		{
 			while (is_whitespace(av[i][j]))
 				j++;
-			fill_number(av[i], arguments, j);
+			fill_number(av[i], arguments, j,stack);
 			while (av[i][j] && !is_whitespace(av[i][j]))
 				j++;
 		}
@@ -93,7 +93,7 @@ int	fill_stack_a(t_init_info *stack, char **av, int ac)
 
 	args_numbers = arguments_count(av, ac);
 	arguments = malloc(sizeof(int) * args_numbers);
-	fill_arguments(arguments, av, ac);
+	fill_arguments(arguments, av, ac,stack);
 	stack->num_args = arguments;
 	return (args_numbers);
 }

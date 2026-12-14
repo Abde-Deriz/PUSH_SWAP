@@ -6,7 +6,7 @@
 /*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 18:31:02 by askantar          #+#    #+#             */
-/*   Updated: 2026/12/14 13:43:56 by askantar         ###   ########.fr       */
+/*   Updated: 2026/12/14 17:08:14 by askantar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,11 +45,14 @@ int is_sorted(t_list *stack)
     while (stack && stack->next)
     {
         if (stack->index > stack->next->index)
-            return (0);
+            return (TRUE);
         stack = stack->next;
     }
-    return (1);
+    return (FALSE);
 }
+
+
+
 
 //old version
 void simpleee(t_stacks *stack, int size)
