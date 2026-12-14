@@ -13,18 +13,18 @@ SRCS1	= $(addprefix $(FOLDER1),$(FILES1))
 
 
 FOLDER2	= sort/
-FILES2	= simple.c complex.c
+FILES2	= simple.c medium.c complex.c 
 
 SRCS2	= $(addprefix $(FOLDER2),$(FILES2))
 
 
 FOLDER3	= utils/
-FILES3	= index.c
+FILES3	= index.c disorder.c
 
 SRCS3	= $(addprefix $(FOLDER3),$(FILES3))
 
 
 all :
-	cc -Wall -Wextra -Werror main.c  $(SRCS) $(SRCS1) $(SRCS2) $(SRCS3)
+	@cc -Wall -Wextra -Werror main.c  $(SRCS) $(SRCS1) $(SRCS2) $(SRCS3) -o push_swap
 run :
-	./a.out
+	./push_swap

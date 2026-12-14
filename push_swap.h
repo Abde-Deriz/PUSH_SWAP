@@ -47,6 +47,7 @@ typedef struct s_init_info
 	t_stratery strategy;
 }t_init_info;
 
+
 typedef struct s_stacks
 {
     t_list    *a;
@@ -82,8 +83,8 @@ int	is_digit(int c);
 int	is_whitespace(int c);
 int	is_operator(int c);
 void	set_index(t_list *a);
-
-
+double compute_disorder(t_list *list , int size);
+int is_sorted(t_list *stack);
 // operations
 void sa(t_list **stack_a ,t_stacks *stacks);
 void sb(t_list **stack_b,t_stacks *stacks);
@@ -99,8 +100,9 @@ void rrr(t_list **stack_a,t_list **stack_b, t_stacks *stacks);
 
 
 // sorts
+void simple(t_stacks *stack, int size);
+void medium(t_stacks *stacks);
 void complex(t_list **stack_a,t_list **stack_b ,t_stacks *i_stack);
 
-void simple(t_stacks *stack, int size);
 #endif  
  

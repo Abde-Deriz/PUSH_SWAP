@@ -6,12 +6,18 @@
 /*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 09:36:26 by askantar          #+#    #+#             */
-/*   Updated: 2026/12/12 09:36:27 by askantar         ###   ########.fr       */
+/*   Updated: 2026/12/14 14:17:02 by askantar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-
 #include "../push_swap.h"
+
+// this not enogh (still need to compare it with medium)
+/*
+test 10 numbers simple 31 win but is choose complex 67
+test 20 numbers simple 82 win but is choose complex 162
+test 50 numbers simple 441 but complex is 469
+*/
 
 double compute_disorder(t_list *list , int size)
 {

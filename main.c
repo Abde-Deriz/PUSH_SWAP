@@ -16,47 +16,72 @@ void	init_(t_init_info *info, t_stacks *stacks)
 	while (i < 11)
         stacks->ops[i++] = 0;
 }
+
 int prepare_args(t_init_info *infos, t_stacks *stacks, char **av, int ac)
 {
     int argsCount;
-
     init_(infos, stacks);
     if (validate_args(av, ac, &infos) == FALSE)
         return (FALSE);
-    if (infos->strategy == NONE)
-        infos->strategy = ADAPTIVE;
-
-
     argsCount = parse_args(ac, av, &infos);
-    if (argsCount == 0)
+    if (argsCount <= 0)
         return (ERROR);
     if (check_duplicate(infos->num_args, argsCount) == FALSE)
-    	  return (FALSE);
+        return (FALSE);
     stacks->a = append_value(infos->num_args, argsCount);
+    if (!stacks->a)
+        return (ERROR);
     stacks->size_a = argsCount;
-
     return (TRUE);
 }
-int main(int ac,char **av)
+
+void set_algo( t_stacks *stacks, t_init_info *info )
 {
-	t_init_info *infos;
-	t_stacks *stacks;
-	int isValid;
-
-	stacks = malloc(sizeof(t_stacks));
-	infos = malloc(sizeof(t_init_info));
-
-	isValid = prepare_args(infos,stacks,av,ac);
-	if(isValid == TRUE)
-	{
-		set_index(stacks->a);
+	if (info->strategy == SIMPLE)
 		simple(stacks, stacks->size_a);
-		//complex(&stacks->a, &stacks->b , stacks);
-	}
-	else if(isValid == ERROR)
-		return (FALSE);
+	if (info->strategy == MEDIUM)
+		medium(stacks);
+	if (info->strategy == COMPLEX)
+		complex(&stacks->a, &stacks->b, stacks);		
+}
+
+void select_algo(t_stacks *stacks, t_init_info *info)
+{
+    double disorder;
+
+    if (info->strategy != NONE)
+        return ;
+    disorder = compute_disorder(stacks->a, stacks->size_a);
+    if (disorder < 0.2)
+        info->strategy = SIMPLE;
+    else if (disorder < 0.5)
+        info->strategy = MEDIUM;
+    else
+        info->strategy = COMPLEX;
+}
+
+int main(int ac, char **av)
+{
+    t_init_info    *infos;
+    t_stacks       *stacks;
+    int            is_valid;
+
+    infos = malloc(sizeof(t_init_info));
+    stacks = malloc(sizeof(t_stacks));
+
+    is_valid = prepare_args(infos, stacks, av, ac);
+    if (is_valid == TRUE)
+    {
+		set_index(stacks->a);
+		select_algo(stacks, infos);
+		set_algo(stacks, infos);
+		if (infos->bench == TRUE)
+			printf("print_benchmark");
+    }
 	else
-	{
+	{	
 		ft_putstr("Error\n");
+		return (ERROR);	
 	}
+    return (0);
 }

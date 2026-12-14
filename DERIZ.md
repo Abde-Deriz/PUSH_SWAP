@@ -62,8 +62,8 @@ Your sorting needs PISTO's operations (task 2) and `utils/stack_utils.c`.
 
 - [x] `set_index`: for each node, count the smaller values; that count is its `index`
 - [x] Keep `value` unchanged, print no operation
-- [ ] Call it once in `main`, before any move
-- [ ] Test: `-5 0 -100` gives `1 2 0`
+- [x] Call it once in `main`, before any move
+- [x] Test: `-5 0 -100` gives `1 2 0`
 
 ## utils/disorder.c
 
@@ -141,4 +141,5 @@ Your sorting needs PISTO's operations (task 2) and `utils/stack_utils.c`.
 - --------- missing tasks -------
 - [ ] for max int print error and +digit
 - [ ] creat bench.sh for rating best algo (respect subject)
+- [ ] check 2147483648L as long
 
